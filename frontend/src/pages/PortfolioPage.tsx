@@ -6,6 +6,7 @@ import PortfolioSummary from "../components/PortfolioSummary";
 import RecommendationsList from "../components/RecommendationsList";
 import SectorChart from "../components/SectorChart";
 import TransactionForm from "../components/TransactionForm";
+import { ArrowLeftIcon, Loading } from "../components/ui";
 import type { Instrument, PortfolioDetail, RecommendationsResponse } from "../types";
 
 export default function PortfolioPage() {
@@ -42,12 +43,16 @@ export default function PortfolioPage() {
   }, []);
 
   if (error) return <p className="error">{error}</p>;
-  if (!detail) return <p className="muted">Ładowanie…</p>;
+  if (!detail) return <Loading />;
 
   return (
     <>
-      <Link to="/" className="back-link">← Moje portfele</Link>
-      <h1>{detail.name}</h1>
+      <div className="page-head">
+        <div>
+          <Link to="/" className="back-link"><ArrowLeftIcon />Moje portfele</Link>
+          <h1>{detail.name}</h1>
+        </div>
+      </div>
 
       <PortfolioSummary detail={detail} />
 

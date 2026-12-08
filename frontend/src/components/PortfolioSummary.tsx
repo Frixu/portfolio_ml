@@ -1,14 +1,14 @@
 import { formatPLN, formatSignedPLN, formatSignedPct, pnlClass } from "../format";
 import type { PortfolioDetail } from "../types";
 
-function Stat({ label, value, sub, className = "" }: {
-  label: string; value: string; sub?: string; className?: string;
+function Stat({ label, value, sub, className = "", variant = "" }: {
+  label: string; value: string; sub?: string; className?: string; variant?: string;
 }) {
   return (
-    <div className="card stat">
-      <span className="muted">{label}</span>
+    <div className={`card stat ${variant}`}>
+      <span className="stat-label">{label}</span>
       <strong className={className}>{value}</strong>
-      {sub && <span className={className}>{sub}</span>}
+      {sub && <span className={`stat-sub ${className}`}>{sub}</span>}
     </div>
   );
 }
@@ -18,7 +18,7 @@ export default function PortfolioSummary({ detail }: { detail: PortfolioDetail }
 
   return (
     <div className="summary">
-      <Stat label="Wartość portfela" value={formatPLN(detail.total_value)} />
+      <Stat label="Wartość portfela" value={formatPLN(detail.total_value)} variant="primary" />
       <Stat label="Koszt zakupu" value={formatPLN(detail.total_cost)} />
       <Stat
         label="Zysk niezrealizowany"

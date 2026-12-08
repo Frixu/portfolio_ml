@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../useAuth";
+import { AuthShell } from "../components/ui";
 
 export default function LoginPage() {
   const { user, login } = useAuth();
@@ -27,9 +28,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="auth-page">
+    <AuthShell>
       <form className="card auth-form" onSubmit={handleSubmit}>
-        <h1>Logowanie</h1>
+        <h1>Witaj ponownie</h1>
+        <p className="muted subtitle">Zaloguj się, aby zarządzać swoimi portfelami.</p>
         <label>
           E-mail
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
@@ -42,10 +44,10 @@ export default function LoginPage() {
         <button type="submit" disabled={submitting}>
           {submitting ? "Logowanie…" : "Zaloguj się"}
         </button>
-        <p className="muted">
+        <p className="muted switch">
           Nie masz konta? <Link to="/register">Zarejestruj się</Link>
         </p>
       </form>
-    </div>
+    </AuthShell>
   );
 }

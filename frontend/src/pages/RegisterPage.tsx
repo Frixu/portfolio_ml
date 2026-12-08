@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../useAuth";
+import { AuthShell } from "../components/ui";
 import { RISK_PROFILE_LABELS, type RiskProfile } from "../types";
 
 const PROFILE_DESCRIPTIONS: Record<RiskProfile, string> = {
@@ -35,9 +36,10 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="auth-page">
+    <AuthShell>
       <form className="card auth-form" onSubmit={handleSubmit}>
-        <h1>Rejestracja</h1>
+        <h1>Utwórz konto</h1>
+        <p className="muted subtitle">Wybierz profil ryzyka – na jego podstawie model dobierze rekomendacje.</p>
         <label>
           E-mail
           <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
@@ -46,23 +48,31 @@ export default function RegisterPage() {
           Hasło (min. 8 znaków)
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />
         </label>
-        <label>
-          Profil ryzyka
-          <select value={riskProfile} onChange={(e) => setRiskProfile(e.target.value as RiskProfile)}>
-            {(Object.keys(RISK_PROFILE_LABELS) as RiskProfile[]).map((p) => (
-              <option key={p} value={p}>{RISK_PROFILE_LABELS[p]}</option>
-            ))}
-          </select>
-        </label>
-        <p className="muted">{PROFILE_DESCRIPTIONS[riskProfile]}</p>
+        <fieldset className="profile-options" style={{ border: 0, padding: 0, margin: 0 }}>
+          <legend className="muted" style={{ fontWeight: 500, color: "var(--text-2)", fontSize: "0.825rem", marginBottom: 6 }}>
+            Profil ryzyka
+          </legend>
+          {(Object.keys(RISK_PROFILE_LABELS) as RiskProfile[]).map((p) => (
+            <label key={p} className={`profile-option ${riskProfile === p ? "selected" : ""}`}>
+              <input
+                type="radio" name="risk_profile" value={p}
+                checked={riskProfile === p} onChange={() => setRiskProfile(p)}
+              />
+              <span>
+                <strong>{RISK_PROFILE_LABELS[p]}</strong>
+                {PROFILE_DESCRIPTIONS[p]}
+              </span>
+            </label>
+          ))}
+        </fieldset>
         {error && <p className="error">{error}</p>}
         <button type="submit" disabled={submitting}>
           {submitting ? "Tworzenie konta…" : "Utwórz konto"}
         </button>
-        <p className="muted">
+        <p className="muted switch">
           Masz już konto? <Link to="/login">Zaloguj się</Link>
         </p>
       </form>
-    </div>
+    </AuthShell>
   );
 }

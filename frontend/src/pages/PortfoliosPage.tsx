@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
 import type { Portfolio } from "../types";
+import { ArrowRightIcon, Loading, WalletIcon } from "../components/ui";
 
 export default function PortfoliosPage() {
   const [portfolios, setPortfolios] = useState<Portfolio[] | null>(null);
@@ -28,30 +29,48 @@ export default function PortfoliosPage() {
 
   return (
     <>
-      <h1>Moje portfele</h1>
+      <div className="page-head">
+        <div>
+          <p className="eyebrow">Przegląd</p>
+          <h1>Moje portfele</h1>
+          <p className="muted">Wybierz portfel, aby zobaczyć wycenę, strukturę i rekomendacje.</p>
+        </div>
+      </div>
 
       {portfolios === null ? (
-        <p className="muted">Ładowanie…</p>
+        <Loading />
       ) : portfolios.length === 0 ? (
-        <p className="muted">Nie masz jeszcze portfela. Utwórz pierwszy poniżej.</p>
+        <div className="card empty-state">
+          <div className="portfolio-icon"><WalletIcon /></div>
+          <p className="muted">Nie masz jeszcze portfela. Utwórz pierwszy poniżej.</p>
+        </div>
       ) : (
         <ul className="portfolio-list">
           {portfolios.map((p) => (
             <li key={p.id}>
               <Link to={`/portfolios/${p.id}`} className="card portfolio-card">
-                <strong>{p.name}</strong>
-                <span className="muted">utworzony {new Date(p.created_at).toLocaleDateString("pl-PL")}</span>
+                <div className="portfolio-card-top">
+                  <span className="portfolio-icon"><WalletIcon /></span>
+                  <span className="arrow"><ArrowRightIcon /></span>
+                </div>
+                <div>
+                  <strong>{p.name}</strong>
+                  <span className="muted">Utworzony {new Date(p.created_at).toLocaleDateString("pl-PL")}</span>
+                </div>
               </Link>
             </li>
           ))}
         </ul>
       )}
 
-      <form className="card inline-form" onSubmit={handleCreate}>
-        <input placeholder="Nazwa nowego portfela" value={name} onChange={(e) => setName(e.target.value)} required maxLength={100} />
-        <button type="submit">Utwórz portfel</button>
-      </form>
-      {error && <p className="error">{error}</p>}
+      <div className="card create-card">
+        <h2>Nowy portfel</h2>
+        <form className="inline-form" onSubmit={handleCreate}>
+          <input placeholder="Nazwa nowego portfela" value={name} onChange={(e) => setName(e.target.value)} required maxLength={100} />
+          <button type="submit">Utwórz portfel</button>
+        </form>
+        {error && <p className="error">{error}</p>}
+      </div>
     </>
   );
 }

@@ -15,16 +15,28 @@ export default function SectorChart({ holdings }: { holdings: Holding[] }) {
 
   return (
     <div className="card">
-      <h2>Struktura według sektorów</h2>
+      <div className="card-header">
+        <h2>Struktura według sektorów</h2>
+        {data.length > 0 && <span className="muted">{data.length} sekt.</span>}
+      </div>
       {data.length === 0 ? (
         <p className="muted">Brak pozycji w portfelu.</p>
       ) : (
-        <ResponsiveContainer width="100%" height={Math.max(80, data.length * 40)}>
+        <ResponsiveContainer width="100%" height={Math.max(80, data.length * 44)}>
           <BarChart data={data} layout="vertical" margin={{ left: 0, right: 64, top: 0, bottom: 0 }}>
             <XAxis type="number" domain={[0, 1]} hide />
-            <YAxis type="category" dataKey="sector" width={150} tickLine={false} axisLine={false} />
-            <Bar dataKey="weight" fill="#2563eb" radius={[0, 4, 4, 0]} barSize={22} isAnimationActive={false}>
-              <LabelList dataKey="weight" position="right" formatter={(v) => formatPct(Number(v))} />
+            <YAxis
+              type="category" dataKey="sector" width={160} tickLine={false} axisLine={false}
+              tick={{ fill: "#b3bdcf", fontSize: 13 }}
+            />
+            <Bar
+              dataKey="weight" fill="#5b82ff" radius={[6, 6, 6, 6]} barSize={18} isAnimationActive={false}
+              background={{ fill: "#1d2638", radius: 6 }}
+            >
+              <LabelList
+                dataKey="weight" position="right" formatter={(v) => formatPct(Number(v))}
+                style={{ fill: "#e7ebf3", fontSize: 13, fontWeight: 600 }}
+              />
             </Bar>
           </BarChart>
         </ResponsiveContainer>

@@ -54,12 +54,12 @@ export default function TransactionForm({ portfolioId, instruments, onAdded }: P
   }));
 
   return (
-    <form className="card tx-form" onSubmit={handleSubmit}>
+    <form className={`card tx-form ${side === "SELL" ? "sell" : "buy"}`} onSubmit={handleSubmit}>
       <h2 className="full">Nowa transakcja</h2>
 
       <div className="side-toggle full">
-        <button type="button" className={side === "BUY" ? "active" : ""} onClick={() => setSide("BUY")}>Kupno</button>
-        <button type="button" className={side === "SELL" ? "active" : ""} onClick={() => setSide("SELL")}>Sprzedaż</button>
+        <button type="button" className={side === "BUY" ? "active buy" : ""} onClick={() => setSide("BUY")}>Kupno</button>
+        <button type="button" className={side === "SELL" ? "active sell" : ""} onClick={() => setSide("SELL")}>Sprzedaż</button>
       </div>
 
       <label className="full">
